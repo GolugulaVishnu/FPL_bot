@@ -127,3 +127,16 @@ def test_second_opinion_overrides_only_when_clearly_better():
     alt2 = squad.pick_squad(projs, G3, rules.DEFAULT, team_of, current=owned, bank=0, free_transfers=1,
                             gain_bar=squad.FT_VALUE)
     assert "your rules stand" in " ".join(card.second_opinion_lines(rule, alt2)) or alt2.bought == []
+
+
+def test_at_the_free_transfer_cap_one_transfer_skips_the_bar():
+    projs, team_of = pool3()
+    start = squad.pick_squad(projs, G3, rules.DEFAULT, team_of)
+    owned = _current(start)
+    weakest = min((p for p in start.xi if p.position == "MID"), key=lambda p: p.xp_by_gw[9])
+    star = next(p for p in projs if p.position == "MID" and p.element not in owned and p.price <= weakest.price)
+    _setall(star, weakest.xp_by_gw[9] + 1.0)       # +3 over 3 weeks: far under the 10-point bar
+    four = squad.pick_squad(projs, G3, rules.DEFAULT, team_of, current=owned, bank=0, free_transfers=4)
+    assert four.bought == [] and four.cap_exempt == 0      # below the cap: save it
+    five = squad.pick_squad(projs, G3, rules.DEFAULT, team_of, current=owned, bank=0, free_transfers=5)
+    assert [p.element for p in five.bought] == [star.element] and five.hits == 0 and five.cap_exempt == 1

@@ -53,6 +53,7 @@ class SquadPlan:
     free_transfers: int | None = None
     bank_after: int | None = None
     points_value: float | None = None   # transfer mode: see pick_squad
+    cap_exempt: int = 0                  # transfers exempt from the bar because free transfers are at the cap
 
     @property
     def xi_points_next(self) -> float:
@@ -100,8 +101,9 @@ def pick_squad(projs: list[PlayerProjection], gws: list[int], rules: SquadRules,
     # Variable layout: x[p], then s[p, g] (starter), then c[p, g] (captain), then (transfer mode) extra transfers.
     nx, ns = n, n * G
     transfer_mode = current is not None and free_transfers is not None
-    nv = nx + 2 * ns + (1 if transfer_mode else 0)
-    eidx = nx + 2 * ns
+    nv = nx + 2 * ns + (2 if transfer_mode else 0)
+    eidx = nx + 2 * ns        # extra transfers (hits)
+    uidx = eidx + 1           # transfers that must clear the bar
     sidx = lambda i, g: nx + i * G + g
     cidx = lambda i, g: nx + ns + i * G + g
 
@@ -134,8 +136,11 @@ def pick_squad(projs: list[PlayerProjection], gws: list[int], rules: SquadRules,
         obj[eidx] -= HIT_COST
         # The bar is in unweighted points over the horizon; the objective is weighted, so scale it.
         bar = gain_bar * sum(weights) / len(weights)
-        for i in new:
-            obj[i] -= bar
+        # At the free-transfer cap, a transfer not made is lost, so the first one needs no bar (bot's call,
+        # 2026-12-04, owner left it to the bot): bar-counted transfers u >= transfers - exempt.
+        exempt = max(0, free_transfers - (rules.max_free_transfers - 1))
+        add({**{i: 1 for i in new}, uidx: -1}, -np.inf, exempt)
+        obj[uidx] -= bar
         # Keeping a long-term absentee costs the bar, so selling him and buying a replacement nets out.
         for i, p in enumerate(cands):
             if p.element in current and long_term_out(p, gws):
@@ -156,7 +161,7 @@ def pick_squad(projs: list[PlayerProjection], gws: list[int], rules: SquadRules,
     a = coo_matrix((vals, (ri, ci)), shape=(len(lo), nv)).tocsr()
     upper = np.ones(nv)
     if transfer_mode:
-        upper[eidx] = rules.squad_size
+        upper[eidx] = upper[uidx] = rules.squad_size
     res = milp(-obj, constraints=LinearConstraint(a, lo, hi),
                integrality=np.ones(nv), bounds=Bounds(0, upper), options={"time_limit": 120})
     if res.x is None:
@@ -179,7 +184,8 @@ def pick_squad(projs: list[PlayerProjection], gws: list[int], rules: SquadRules,
     if transfer_mode:
         # Comparable value across plans: weighted expected points, minus hits, minus free transfers spent.
         spent = min(int(sum(x[i] for i in new)), free_transfers)
-        plan.points_value = float(base_obj @ x) - HIT_COST * int(x[eidx]) - FT_VALUE * spent
+        plan.points_value = float(base_obj @ x) - HIT_COST * int(x[eidx]) - FT_VALUE * max(0, spent - exempt)
+        plan.cap_exempt = exempt
     if current is not None:
         ids = {p.element for p in squad}
         plan.sold = sorted((by_id[e] for e in current if e in by_id and e not in ids), key=_pos_order)

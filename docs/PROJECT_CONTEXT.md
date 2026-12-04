@@ -209,6 +209,7 @@ All are guidance; see the second opinion below.
 | Saving free transfers is the default; transfer if the incoming player gains 10+ points over the 3-6 GW horizon, or the outgoing player is long-term injured (any upgrade, even bench); incoming must not lose value or have bad fixtures (unless bench fodder) and must not block future upgrades | `TRANSFER_GAIN_BAR = 10` (unweighted, scaled to the weighted objective); long-term out = not available and under 0.5 xP in 3+ horizon weeks (`LONG_INJURY_WEEKS = 3`); incoming must be status `a`; fixtures are in xP; **value-loss and future-budget checks not built** |
 | Wildcard dead-ending: hold transfers 3-6 GWs after a Wildcard unless injury, form dip, fixture swing or key-teammate absence; short-term punts before a Wildcard are fine; use European and cup minutes to judge starts | **Not built** (needs the Wildcard planner, a teammate-effect analysis and a European fixtures source) |
 | After GW19, blanks and doubles: the owner will instruct | Waiting |
+| At the free-transfer cap (5), an unused transfer is lost (bot's call, 2026-12-04) | One transfer is exempt from the 10-point bar when free transfers are at the maximum; card says so |
 | Rules are guidance; the bot may do better and must say so on the card | **Second opinion**: also plans with a free transfer worth `FT_VALUE = 2` points; adopts that plan if it is ≥ `OVERRIDE_MARGIN = 3` weighted points better, marked "OVERRIDES YOUR GUIDANCE"; otherwise shows it. Chips are not overridden yet |
 
 Wildcard and Free Hit checks are "not built yet, held" on cards.
@@ -286,6 +287,7 @@ Cards only contain claims computed by the code. Uncomputed claims were removed o
   - **XI:** Raya; Gabriel (C), Van Hecke, De Cuyper, Silva; Mbeumo, Tavernier, Le Fée, Ødegaard; Haaland (V), Barry.
   - **Bench:** Trafford, Hill, Rudoni, Calvert-Lewin (75% doubtful).
   - The owner confirmed the plan, but whether it was saved exactly as the card says has not been verified from FPL data.
+- **GW11-14:** cards in `decision-cards/2026-27/`. GW13 made the bot's first transfer (Le Fée, out until 13 Dec, to Groß). GW14: no transfer (4 free; the two expected-value moves were break-even), so GW15 starts at the 5-transfer cap.
 - **The post-GW review isn't built,** so GW9 and GW10 have no review cards yet.
 
 ## 13. Caveats and risks
