@@ -1,9 +1,9 @@
 FPL BOT DECISION CARD | 2026-27 GW14 | FINAL
 ==============================================================================
-Generated:  2026-12-04 23:14 UTC  (model 9185842)
+Generated:  2026-12-04 23:19 UTC  (model f93254d)
 Deadline:   Sat 05 Dec 2026 11:00 UTC  (from the FPL API)
 Mode:       Transfers from the current squad (after GW13): 4 free transfer(s), bank 0.4m. Hits cost 4 pts each; a free transfer is only used if it gains at least 10 points over the horizon or replaces a long-term absentee; otherwise it is saved.
-Data:       FPL API, read 2026-12-04 23:14 UTC; 13 finished gameweeks loaded
+Data:       FPL API, read 2026-12-04 23:19 UTC; 13 finished gameweeks loaded
 
 SUMMARY
   Squad cost 100.0m of 100.4m, bank 0.4m
