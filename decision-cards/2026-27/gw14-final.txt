@@ -1,0 +1,250 @@
+FPL BOT DECISION CARD | 2026-27 GW14 | FINAL
+==============================================================================
+Generated:  2026-12-04 23:14 UTC  (model 9185842)
+Deadline:   Sat 05 Dec 2026 11:00 UTC  (from the FPL API)
+Mode:       Transfers from the current squad (after GW13): 4 free transfer(s), bank 0.4m. Hits cost 4 pts each; a free transfer is only used if it gains at least 10 points over the horizon or replaces a long-term absentee; otherwise it is saved.
+Data:       FPL API, read 2026-12-04 23:14 UTC; 13 finished gameweeks loaded
+
+SUMMARY
+  Squad cost 100.0m of 100.4m, bank 0.4m
+  Captain Haaland (MCI), vice Silva (BOU)
+  Chip: none
+  Projected points GW14: 57.9 (incl. captain)
+  Planning horizon GW14-19, later weeks weighted less (x0.85 per week)
+
+TRANSFERS
+  Free transfers: 4. Transfers made: 0. Hits: 0 (0 pts). Bank after: 0.4m.
+  No transfer cleared the bar (an incoming player at least 10 points better over the horizon, or an owned player out for 3+ weeks; a hit needs 4 more), so the free transfer is saved for injuries, form dips and fixture swings.
+  Weakest squad players by weighted xP: Van Hecke 15.2, Raya 15.6, Mbeumo 15.9.
+
+SECOND OPINION (owner's rules are guidance; the bot may override them and says so here)
+  Owner's rules: no transfer.
+  Plain expected value (a saved free transfer worth 2 pts): Ødegaard -> Gibbs-White, Mbeumo -> Barnes.
+  The expected-value plan is only -0.3 weighted points different (bar to override: 3), so your rules stand.
+
+HOW THE SQUAD WAS BUILT
+  1. Goal: the most expected points over GW14-19, nearer weeks counting more, within 100.4m, 2/5/5/3 and max 3 per club.
+  2. Highest projected players over the horizon: Haaland 33.8, Gabriel 31.1, De Cuyper 28.3, Silva 27.9, Gibbs-White 27.8.
+  3. Biggest spend: Haaland at 15.7m (33.8 xP over the horizon). That leaves 84.7m for the other 14, about 6.0m each.
+  4. Money by position: GKP 11.3m, DEF 30.0m, MID 32.6m, FWD 27.5m.
+     Value by position (median xP per £m over the horizon, players expected to play 60+): GKP 3.84, DEF 3.97, MID 3.44, FWD 3.36. Best value right now: defenders.
+     Defensive contribution points are 3.9 of the defenders' 23.1 projected in GW14.
+  5. Formation 4-3-3: the XI is whichever 11 project most in GW14 within the formation rules.
+  6. Clubs with more than one player: ARS x3, BOU x3, LEE x2, BHA x2. The optimiser has no club preference beyond the 3-player limit; the club ratings and fixtures behind these picks are under CLUBS.
+  7. Bench: 23.1m on 4 players projecting 15.2 in GW14. Bench points count at 10% in the optimiser (auto-sub cover), so cheap but playing bench players win.
+  8. Captain: the starter with the highest GW14 projection; vice: next highest who is expected to play 60+ minutes.
+
+STARTING XI
+  Pos Player               Team    £m  GW14 opp        xP   xP6w  mins  breakdown
+  GKP Trafford             LEE    5.1  IPS (H)       4.12   23.3    90  app +2.00 cs +1.51 gc -0.27 sav +0.32 bon +0.56
+  DEF Gabriel              ARS    8.1  TOT (A)       5.02   31.1    90  app +2.00 gls +0.51 ast +0.08 cs +1.62 gc -0.24 dc +0.70 bon +0.48 crd -0.13
+  DEF De Cuyper            BHA    5.6  NFO (A)       4.18   28.3    82  app +2.00 gls +0.64 ast +0.47 cs +1.10 gc -0.42 dc +0.14 bon +0.47 crd -0.22
+  DEF Silva (V)            BOU    5.2  HUL (H)       5.20   27.9    90  app +2.00 gls +0.56 ast +0.14 cs +1.46 gc -0.29 dc +1.27 bon +0.29 crd -0.24
+  DEF Hill                 BOU    5.8  HUL (H)       5.07   27.3    90  app +2.00 gls +0.25 ast +0.18 cs +1.46 gc -0.29 dc +1.21 bon +0.39 crd -0.13
+  MID Tavernier            BOU    6.9  HUL (H)       4.87   27.6    81  app +1.82 gls +1.46 ast +0.54 cs +0.31 dc +0.17 bon +0.79 crd -0.23
+  MID Groß                 BHA    6.4  NFO (A)       4.23   27.3    89  app +2.00 gls +0.83 ast +0.54 cs +0.24 dc +0.22 bon +0.59 crd -0.20
+  MID Mbeumo               MUN    7.7  COV (H)       4.29   22.7    75  app +1.55 gls +1.85 ast +0.50 cs +0.16 bon +0.32 crd -0.13
+  FWD Haaland (C)          MCI   15.7  BRE (A)       5.53   33.8    89  app +2.00 gls +2.25 ast +0.20 bon +1.13
+  FWD Barry                EVE    5.7  FUL (H)       4.65   26.7    84  app +2.00 gls +2.03 ast +0.11 bon +0.55
+  FWD Calvert-Lewin        LEE    6.1  IPS (H)       5.17   26.2    86  app +2.00 gls +2.56 ast +0.21 bon +0.55 crd -0.15
+
+BENCH (substitution order; slot 12 is always the reserve goalkeeper)
+  Pos Player               Team    £m  GW14 opp        xP   xP6w  mins  breakdown
+  GKP Raya [12]            ARS    6.2  TOT (A)       3.86   22.6    87  app +2.00 cs +1.67 gc -0.23 sav +0.13 bon +0.35 crd -0.05
+  MID Rudoni [13]          COV    5.0  MUN (A)       4.12   24.7    81  app +1.98 gls +0.84 ast +0.45 cs +0.15 dc +0.35 bon +0.46 crd -0.10
+  MID Ødegaard [14]        ARS    6.6  TOT (A)       3.66   24.5    83  app +1.85 gls +0.53 ast +0.45 cs +0.36 dc +0.09 bon +0.46 crd -0.08
+  DEF Van Hecke [15]       TOT    5.3  ARS (H)       3.61   21.9    84  app +1.82 gls +0.45 ast +0.12 cs +0.92 gc -0.37 dc +0.54 bon +0.35 crd -0.21
+  Order rule: likeliest to play first, then expected points (rules file C2).
+
+CAPTAINCY
+  Haaland               5.53 xP, 89 expected mins  -> captain
+  Silva                 5.20 xP, 90 expected mins  -> vice
+  Calvert-Lewin         5.17 xP, 86 expected mins  -> alternative
+  Hill                  5.07 xP, 90 expected mins  -> alternative
+  Rule: captain = highest xP in the XI; vice = next highest starter expected to play 60+ minutes.
+
+CHIPS
+  Bench Boost: not available.
+  Triple Captain: Haaland projects 5.53 this week; best captain score in the rest of the chip window, owned or affordable players (best: Haaland GW15) is 5.99 -> hold (below the 8-point floor).
+  Wildcard / Free Hit: checks not built yet, so held this week.
+
+CLUBS IN THE SQUAD
+  Ratings come from expected goals for and against, recent matches weighted more (1.00 = league average).
+  ARS x3: attack 1.19 (creates 19% above average), defence 0.65 (concedes 35% less than average).
+    Opponents GW14-19: TOT (A), BOU (H), MUN (H), CRY (A), FUL (A), IPS (H). Their average attack 1.00, average defence 1.05.
+  BOU x3: attack 1.21 (creates 21% above average), defence 0.93 (concedes 7% less than average).
+    Opponents GW14-19: HUL (H), ARS (A), COV (H), TOT (A), CRY (A), AVL (H). Their average attack 0.95, average defence 0.96.
+  LEE x2: attack 1.03 (creates 3% above average), defence 0.85 (concedes 15% less than average).
+    Opponents GW14-19: IPS (H), LIV (A), FUL (H), AVL (A), HUL (A), EVE (H). Their average attack 0.95, average defence 1.02.
+  BHA x2: attack 1.17 (creates 17% above average), defence 0.88 (concedes 12% less than average).
+    Opponents GW14-19: NFO (A), EVE (H), IPS (H), FUL (A), TOT (A), MUN (H). Their average attack 0.95, average defence 1.03.
+  TOT x1: attack 0.85 (creates 15% below average), defence 0.81 (concedes 19% less than average).
+    Opponents GW14-19: ARS (H), HUL (A), LIV (A), BOU (H), BHA (H), MCI (A). Their average attack 1.13, average defence 0.85.
+  COV x1: attack 0.83 (creates 17% below average), defence 1.09 (concedes 9% more than average).
+    Opponents GW14-19: MUN (A), AVL (H), BOU (A), CHE (H), BRE (H), LIV (A). Their average attack 1.12, average defence 1.01.
+  MUN x1: attack 1.17 (creates 17% above average), defence 1.15 (concedes 15% more than average).
+    Opponents GW14-19: COV (H), CRY (A), ARS (A), NFO (H), SUN (H), BHA (A). Their average attack 1.01, average defence 0.97.
+  MCI x1: attack 1.23 (creates 23% above average), defence 0.84 (concedes 16% less than average).
+    Opponents GW14-19: BRE (A), CHE (H), HUL (H), NEW (A), EVE (A), TOT (H). Their average attack 0.95, average defence 0.98.
+  EVE x1: attack 0.90 (creates 10% below average), defence 1.01 (concedes about average).
+    Opponents GW14-19: FUL (H), BHA (A), NFO (A), SUN (H), MCI (H), LEE (A). Their average attack 1.04, average defence 0.91.
+
+WHY EACH PLAYER
+  Trafford (LEE, GKP, 5.1m) - starter
+    Projection: 4.12 xP in GW14, 23.3 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 90 mins when he plays).
+    Points come from: clean-sheet chance +1.51, bonus +0.56 (0.56 bonus per 90), saves +0.32 (2.9 saves per 90).
+    Fixtures: GW14 IPS (H) 4.1; GW15 LIV (A) 3.5; GW16 FUL (H) 4.0; GW17 AVL (A) 3.7; GW18 HUL (A) 3.9; GW19 EVE (H) 4.1.
+    Fixtures vs form: 22.8 of his 23.3 would come against average opponents; his fixtures are easier than average, worth +0.5.
+    Value: #2 of 20 goalkeepers for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Tzolakis (HUL, 0.4m less), by 0.9 weighted xP over the horizon.
+
+  Raya (ARS, GKP, 6.2m) - bench 12
+    Projection: 3.86 xP in GW14, 22.6 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 87 mins when he plays).
+    Points come from: clean-sheet chance +1.67, bonus +0.35 (0.36 bonus per 90).
+    Fixtures: GW14 TOT (A) 3.9; GW15 BOU (H) 3.6; GW16 MUN (H) 3.7; GW17 CRY (A) 3.6; GW18 FUL (A) 3.7; GW19 IPS (H) 4.1.
+    Fixtures vs form: 22.6 of his 22.6 would come against average opponents; his fixtures are easier than average, worth +0.0.
+    Value: #15 of 20 goalkeepers for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Tzolakis (HUL, 1.5m less), by 0.4 weighted xP over the horizon.
+
+  Gabriel (ARS, DEF, 8.1m) - starter
+    Projection: 5.02 xP in GW14, 31.1 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 90 mins when he plays).
+    Points come from: clean-sheet chance +1.62, defensive contributions +0.70 (hits the threshold in 35% of full games), goal threat +0.51 (0.12 xG per 90).
+    Fixtures: GW14 TOT (A) 5.0; GW15 BOU (H) 5.0; GW16 MUN (H) 5.2; GW17 CRY (A) 5.0; GW18 FUL (A) 4.9; GW19 IPS (H) 5.9.
+    Fixtures vs form: 30.8 of his 31.1 would come against average opponents; his fixtures are easier than average, worth +0.4.
+    Value: #41 of 84 defenders for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 2.8m less), by 2.8 weighted xP over the horizon.
+
+  De Cuyper (BHA, DEF, 5.6m) - starter
+    Projection: 4.18 xP in GW14, 28.3 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 82 mins when he plays).
+    Points come from: clean-sheet chance +1.10, goal threat +0.64 (0.14 xG per 90), bonus +0.47 (0.52 bonus per 90).
+    Fixtures: GW14 NFO (A) 4.2; GW15 EVE (H) 5.1; GW16 IPS (H) 5.6; GW17 FUL (A) 4.3; GW18 TOT (A) 4.3; GW19 MUN (H) 4.8.
+    Fixtures vs form: 27.3 of his 28.3 would come against average opponents; his fixtures are easier than average, worth +1.0.
+    Value: #5 of 84 defenders for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 0.3m less), by 1.0 weighted xP over the horizon.
+
+  Silva (BOU, DEF, 5.2m) - vice-captain
+    Projection: 5.20 xP in GW14, 27.9 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 90 mins when he plays).
+    Points come from: clean-sheet chance +1.46, defensive contributions +1.27 (hits the threshold in 64% of full games), goal threat +0.56 (0.09 xG per 90).
+    Fixtures: GW14 HUL (H) 5.2; GW15 ARS (A) 3.7; GW16 COV (H) 5.3; GW17 TOT (A) 4.5; GW18 CRY (A) 4.4; GW19 AVL (H) 4.8.
+    Fixtures vs form: 27.4 of his 27.9 would come against average opponents; his fixtures are easier than average, worth +0.5.
+    Value: #1 of 84 defenders for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 0.1m more), by 0.8 weighted xP over the horizon.
+
+  Hill (BOU, DEF, 5.8m) - starter
+    Projection: 5.07 xP in GW14, 27.3 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 90 mins when he plays).
+    Points come from: clean-sheet chance +1.46, defensive contributions +1.21 (hits the threshold in 60% of full games), bonus +0.39 (0.39 bonus per 90).
+    Fixtures: GW14 HUL (H) 5.1; GW15 ARS (A) 3.7; GW16 COV (H) 5.1; GW17 TOT (A) 4.5; GW18 CRY (A) 4.3; GW19 AVL (H) 4.7.
+    Fixtures vs form: 26.7 of his 27.3 would come against average opponents; his fixtures are easier than average, worth +0.6.
+    Value: #9 of 84 defenders for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 0.5m less), by 0.4 weighted xP over the horizon.
+
+  Van Hecke (TOT, DEF, 5.3m) - bench 15
+    Projection: 3.61 xP in GW14, 21.9 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 82% (about 82 mins when he plays).
+    Points come from: clean-sheet chance +0.92, defensive contributions +0.54 (hits the threshold in 33% of full games), goal threat +0.45 (0.11 xG per 90).
+    Fixtures: GW14 ARS (H) 3.6; GW15 HUL (A) 4.0; GW16 LIV (A) 3.3; GW17 BOU (H) 3.8; GW18 BHA (H) 3.8; GW19 MCI (A) 3.2.
+    Fixtures vs form: 23.8 of his 21.9 would come against average opponents; his fixtures are harder than average, worth -1.9.
+    Value: #29 of 84 defenders for xP per £m over the horizon.
+    Versus alternatives: Muharemović (LEE, same price) projects 3.3 more on his own, but the money is worth more elsewhere in the squad.
+
+  Tavernier (BOU, MID, 6.9m) - starter
+    Projection: 4.87 xP in GW14, 27.6 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 82% (about 76 mins when he plays).
+    Points come from: goal threat +1.46 (0.30 xG per 90), bonus +0.79 (0.87 bonus per 90), chance creation +0.54 (0.18 xA per 90).
+    Fixtures: GW14 HUL (H) 4.9; GW15 ARS (A) 3.8; GW16 COV (H) 5.1; GW17 TOT (A) 4.2; GW18 CRY (A) 4.8; GW19 AVL (H) 4.9.
+    Fixtures vs form: 27.8 of his 27.6 would come against average opponents; his fixtures are harder than average, worth -0.2.
+    Value: #9 of 102 midfielders for xP per £m over the horizon.
+    Versus alternatives: Barnes (NEW, 0.7m less) projects 0.1 more on his own, but the money is worth more elsewhere in the squad.
+
+  Groß (BHA, MID, 6.4m) - starter
+    Projection: 4.23 xP in GW14, 27.3 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 89 mins when he plays).
+    Points come from: goal threat +0.83 (0.19 xG per 90), bonus +0.59 (0.60 bonus per 90), chance creation +0.54 (0.21 xA per 90).
+    Fixtures: GW14 NFO (A) 4.2; GW15 EVE (H) 4.7; GW16 IPS (H) 5.3; GW17 FUL (A) 4.2; GW18 TOT (A) 4.1; GW19 MUN (H) 4.9.
+    Fixtures vs form: 26.8 of his 27.3 would come against average opponents; his fixtures are easier than average, worth +0.5.
+    Value: #4 of 102 midfielders for xP per £m over the horizon.
+    Versus alternatives: Barnes (NEW, 0.2m less) projects 0.2 more on his own, but the money is worth more elsewhere in the squad.
+
+  Rudoni (COV, MID, 5.0m) - bench 13
+    Projection: 4.12 xP in GW14, 24.7 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 98% (about 80 mins when he plays).
+    Points come from: goal threat +0.84 (0.18 xG per 90), bonus +0.46 (0.51 bonus per 90), chance creation +0.45 (0.16 xA per 90).
+    Fixtures: GW14 MUN (A) 4.1; GW15 AVL (H) 4.4; GW16 BOU (A) 3.9; GW17 CHE (H) 4.3; GW18 BRE (H) 4.3; GW19 LIV (A) 3.8.
+    Fixtures vs form: 24.9 of his 24.7 would come against average opponents; his fixtures are harder than average, worth -0.1.
+    Value: #1 of 102 midfielders for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Gomez (BHA, 0.1m more), by 0.6 weighted xP over the horizon.
+
+  Ødegaard (ARS, MID, 6.6m) - bench 14
+    Projection: 3.66 xP in GW14, 24.5 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 85% (about 82 mins when he plays).
+    Points come from: goal threat +0.53 (0.16 xG per 90), bonus +0.46 (0.50 bonus per 90), chance creation +0.45 (0.22 xA per 90).
+    Fixtures: GW14 TOT (A) 3.7; GW15 BOU (H) 4.0; GW16 MUN (H) 4.3; GW17 CRY (A) 4.1; GW18 FUL (A) 3.8; GW19 IPS (H) 4.7.
+    Fixtures vs form: 24.0 of his 24.5 would come against average opponents; his fixtures are easier than average, worth +0.5.
+    Value: #25 of 102 midfielders for xP per £m over the horizon.
+    Versus alternatives: Barnes (NEW, 0.4m less) projects 2.4 more on his own, but the money is worth more elsewhere in the squad.
+
+  Mbeumo (MUN, MID, 7.7m) - starter
+    Projection: 4.29 xP in GW14, 22.7 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 55% (about 66 mins when he plays).
+    Points come from: goal threat +1.85 (0.37 xG per 90), chance creation +0.50 (0.16 xA per 90), bonus +0.32 (0.39 bonus per 90).
+    Fixtures: GW14 COV (H) 4.3; GW15 CRY (A) 4.0; GW16 ARS (A) 3.0; GW17 NFO (H) 4.0; GW18 SUN (H) 4.1; GW19 BHA (A) 3.4.
+    Fixtures vs form: 23.1 of his 22.7 would come against average opponents; his fixtures are harder than average, worth -0.3.
+    Value: #58 of 102 midfielders for xP per £m over the horizon.
+    Versus alternatives: Gibbs-White (NFO, 0.2m more) projects 3.3 more on his own, but the money is worth more elsewhere in the squad.
+
+  Haaland (MCI, FWD, 15.7m) - captain
+    Projection: 5.53 xP in GW14, 33.8 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 89 mins when he plays).
+    Points come from: goal threat +2.25 (0.60 xG per 90), bonus +1.13 (1.14 bonus per 90), chance creation +0.20 (0.07 xA per 90).
+    Fixtures: GW14 BRE (A) 5.5; GW15 CHE (H) 6.0; GW16 HUL (H) 5.9; GW17 NEW (A) 5.5; GW18 EVE (A) 5.5; GW19 TOT (H) 5.4.
+    Fixtures vs form: 34.2 of his 33.8 would come against average opponents; his fixtures are harder than average, worth -0.4.
+    Value: #20 of 22 forwards for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Isak (LIV, 6.2m less), by 4.4 weighted xP over the horizon.
+
+  Barry (EVE, FWD, 5.7m) - starter
+    Projection: 4.65 xP in GW14, 26.7 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 84 mins when he plays).
+    Points come from: goal threat +2.03 (0.54 xG per 90), bonus +0.55 (0.60 bonus per 90).
+    Fixtures: GW14 FUL (H) 4.7; GW15 BHA (A) 4.2; GW16 NFO (A) 4.3; GW17 SUN (H) 4.9; GW18 MCI (H) 4.5; GW19 LEE (A) 4.1.
+    Fixtures vs form: 27.8 of his 26.7 would come against average opponents; his fixtures are harder than average, worth -1.1.
+    Value: #1 of 22 forwards for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Kostoulas (BHA, 0.1m less), by 5.2 weighted xP over the horizon.
+
+  Calvert-Lewin (LEE, FWD, 6.1m) - starter
+    Projection: 5.17 xP in GW14, 26.2 over 6 weeks.
+    Minutes: plays in 100% of recent team matches and lasts 60+ in 100% (about 86 mins when he plays).
+    Points come from: goal threat +2.56 (0.46 xG per 90), bonus +0.55 (0.57 bonus per 90), chance creation +0.21 (0.05 xA per 90).
+    Fixtures: GW14 IPS (H) 5.2; GW15 LIV (A) 3.9; GW16 FUL (H) 4.3; GW17 AVL (A) 4.2; GW18 HUL (A) 4.1; GW19 EVE (H) 4.5.
+    Fixtures vs form: 25.9 of his 26.2 would come against average opponents; his fixtures are easier than average, worth +0.3.
+    Value: #2 of 22 forwards for xP per £m over the horizon.
+    Versus alternatives: beats the best similar-priced option, Kostoulas (BHA, 0.5m less), by 5.0 weighted xP over the horizon.
+
+BEST PLAYERS LEFT OUT (by weighted xP over GW14-19)
+  GKP: Tzolakis HUL 4.7m 22.0; Verbruggen BHA 4.8m 21.8; A.Becker LIV 5.5m 20.8
+  DEF: Muharemović LEE 5.3m 26.8; Jacquet LIV 5.2m 26.7; Virgil LIV 6.5m 26.1
+  MID: Gibbs-White NFO 7.9m 27.8; Wirtz LIV 7.8m 27.6; Barnes NEW 6.2m 27.4
+  FWD: Isak LIV 9.5m 27.8; Evanilson BOU 6.7m 25.6; N.Jackson AVL 7.2m 24.4
+  These lost on price per point, the 3-per-club limit, or fit with the rest of the squad.
+
+ASSUMPTIONS AND CONFIDENCE
+  No squad player carries an injury, suspension or doubt flag.
+  Model: xG-based team strength, recent minutes, per-90 rates shrunk toward position averages.
+  Backtest 2025-26: beats recent form (captain 6.2 vs 4.1 pts/GW); FPL's own projection was
+  better on the 10 gameweeks where it could be compared (reports/backtest-2025-26.txt).
+  Not modelled yet, so check by eye before entering: teammate effects (a player's output with or
+  without a key teammate), midweek European and cup minutes (rotation risk), and price drops for
+  incoming players.
+  
+  HOW THIS GAMEWEEK GETS ENTERED
+    The bot cannot submit yet, so make these changes on the FPL site by hand:
+    1. No transfers this week (the free transfer is saved).
+    2. Pick Team: starting XI and bench order exactly as above; set captain (C) and vice (V).
+    3. Chip: none.
+    4. Save before Sat 05 Dec 11:00 UTC.
+
