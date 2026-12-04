@@ -25,6 +25,9 @@ def transfer_lines(plan: SquadPlan) -> list[str]:
     used = len(plan.bought)
     lines = [f"  Free transfers: {plan.free_transfers}. Transfers made: {used}. "
              f"Hits: {plan.hits} ({-HIT_COST * plan.hits} pts). Bank after: {(plan.bank_after or 0) / 10:.1f}m."]
+    if plan.cap_exempt:
+        lines.append(f"  Free transfers are at the maximum, so {plan.cap_exempt} transfer would be lost if not made: "
+                     f"it is used for any real gain, without the {TRANSFER_GAIN_BAR:.0f}-point bar.")
     if not used:
         best = sorted(plan.squad, key=w)[:3]
         lines.append(f"  No transfer cleared the bar (an incoming player at least {TRANSFER_GAIN_BAR:.0f} points better over "
