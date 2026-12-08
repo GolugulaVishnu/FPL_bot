@@ -46,4 +46,5 @@ def set_fpl_password(email: str, value: str) -> None:
 
 
 def set_github_token(value: str) -> None:
-    keyring.set_password(SERVICE, GITHUB_TOKEN_KEY, value)
+    # Pasting often brings a stray space or line break; a token never contains whitespace.
+    keyring.set_password(SERVICE, GITHUB_TOKEN_KEY, value.strip())

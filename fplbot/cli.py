@@ -31,6 +31,10 @@ def _ask_secret_twice(label: str) -> str:
 
 def cmd_setup(args) -> int:
     cfg = config_mod.load()
+    if args.github_token:
+        secret_store.set_github_token(_ask_secret_twice("New GitHub token"))
+        print("GitHub token: saved to the OS keychain.")
+        return _check_github()
     print("FPL bot setup. Nothing you type here is saved to the repo.\n")
 
     default_role = cfg.role if paths.config_path().exists() else ("backup" if sys.platform == "darwin" else "primary")
@@ -53,11 +57,7 @@ def cmd_setup(args) -> int:
     else:
         secret_store.set_github_token(_ask_secret_twice("GitHub token"))
         print("GitHub token: saved to the OS keychain.")
-    try:
-        gitops.check_access(paths.REPO_ROOT, secret_store.github_token())
-        print("GitHub token: can reach the repo.")
-    except gitops.GitError as e:
-        print(f"GitHub token: could not reach the repo ({e}). Check the token's repo access and expiry.")
+    _check_github()
 
     # 3. ntfy topics: generated on the primary, copied to the backup
     if not cfg.topics_set():
@@ -83,6 +83,18 @@ def cmd_setup(args) -> int:
     else:
         print("\nScheduler not enabled yet. It gets enabled for the dry run with: fplbot schedule install")
     return 0
+
+
+def _check_github() -> int:
+    try:
+        gitops.check_access(paths.REPO_ROOT, secret_store.github_token())
+        print("GitHub token: can reach the repo.")
+        return 0
+    except gitops.GitError:
+        print("GitHub token: GitHub refused it. Check in GitHub > Settings > Developer settings > Fine-grained tokens\n"
+              "  that it has not expired and has access to the FPL_bot repository with Contents: Read and write,\n"
+              "  then run:  fplbot setup --github-token")
+        return 1
 
 
 def cmd_capture(args) -> int:
@@ -598,6 +610,7 @@ def main(argv: list[str] | None = None) -> int:
 
     s = sub.add_parser("setup", help="save secrets to the keychain, create ntfy topics")
     s.add_argument("--reset", action="store_true", help="re-enter the FPL password and GitHub token")
+    s.add_argument("--github-token", action="store_true", help="replace only the GitHub token, then check it")
     s.add_argument("--enable-schedule", action="store_true", help="also register the 15-minute run")
     s.add_argument("--run-when-logged-off", action="store_true", help="Windows: run even when nobody is logged in")
     s.set_defaults(func=cmd_setup)
