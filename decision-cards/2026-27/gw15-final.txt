@@ -1,9 +1,9 @@
 FPL BOT DECISION CARD | 2026-27 GW15 | FINAL
 ==============================================================================
-Generated:  2026-12-08 19:12 UTC  (model 6eb2044)
+Generated:  2026-12-08 19:42 UTC  (model c289e79)
 Deadline:   Sat 12 Dec 2026 13:30 UTC  (from the FPL API)
 Mode:       Transfers from the current squad (after GW14): 5 free transfer(s), bank 0.4m. Hits cost 4 pts each; a free transfer is only used if it gains at least 10 points over the horizon or replaces a long-term absentee; otherwise it is saved.
-Data:       FPL API, read 2026-12-08 19:12 UTC; 14 finished gameweeks loaded
+Data:       FPL API, read 2026-12-08 19:42 UTC; 14 finished gameweeks loaded
 
 SUMMARY
   Squad cost 100.9m of 101.0m, bank 0.1m
@@ -30,7 +30,7 @@ HOW THE SQUAD WAS BUILT
   2. Highest projected players over the horizon: Haaland 32.9, Gabriel 31.2, De Cuyper 29.1, Gibbs-White 28.6, B.Fernandes 27.9.
   3. Biggest spend: Haaland at 15.8m (32.9 xP over the horizon). That leaves 85.2m for the other 14, about 6.1m each.
   4. Money by position: GKP 11.4m, DEF 30.2m, MID 33.1m, FWD 27.8m.
-     Value by position (median xP per £m over the horizon, players expected to play 60+): GKP 3.93, DEF 4.06, MID 3.34, FWD 3.25. Best value right now: defenders.
+     Value by position (median xP per £m over the horizon, players expected to play 60+): GKP 3.93, DEF 4.05, MID 3.34, FWD 3.25. Best value right now: defenders.
      Defensive contribution points are 3.6 of the defenders' 21.6 projected in GW15.
   5. Formation 3-4-3: the XI is whichever 11 project most in GW15 within the formation rules.
   6. Clubs with more than one player: ARS x3, BOU x3, LEE x2, BHA x2. The optimiser has no club preference beyond the 3-player limit; the club ratings and fixtures behind these picks are under CLUBS.
@@ -117,7 +117,7 @@ WHY EACH PLAYER
     Points come from: clean-sheet chance +1.40, goal threat +0.70 (0.11 xG per 90), defensive contributions +0.66 (hits the threshold in 33% of full games).
     Fixtures: GW15 BOU (H) 5.0; GW16 MUN (H) 5.2; GW17 CRY (A) 5.0; GW18 FUL (A) 4.9; GW19 IPS (H) 5.9; GW20 BRE (H) 5.2.
     Fixtures vs form: 31.1 of his 31.2 would come against average opponents; his fixtures are easier than average, worth +0.1.
-    Value: #45 of 86 defenders for xP per £m over the horizon.
+    Value: #45 of 87 defenders for xP per £m over the horizon.
     Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 2.9m less), by 3.4 weighted xP over the horizon.
 
   De Cuyper (BHA, DEF, 5.7m) - vice-captain
@@ -126,7 +126,7 @@ WHY EACH PLAYER
     Points come from: clean-sheet chance +1.52, goal threat +0.99 (0.16 xG per 90), chance creation +0.58 (0.19 xA per 90).
     Fixtures: GW15 EVE (H) 5.2; GW16 IPS (H) 5.8; GW17 FUL (A) 4.4; GW18 TOT (A) 4.3; GW19 MUN (H) 4.9; GW20 BOU (H) 4.6.
     Fixtures vs form: 28.7 of his 29.1 would come against average opponents; his fixtures are easier than average, worth +0.4.
-    Value: #5 of 86 defenders for xP per £m over the horizon.
+    Value: #5 of 87 defenders for xP per £m over the horizon.
     Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 0.4m less), by 2.5 weighted xP over the horizon.
 
   Silva (BOU, DEF, 5.2m) - bench 14
@@ -135,7 +135,7 @@ WHY EACH PLAYER
     Points come from: defensive contributions +1.18 (hits the threshold in 59% of full games), clean-sheet chance +0.69, goal threat +0.37 (0.10 xG per 90).
     Fixtures: GW15 ARS (A) 3.7; GW16 COV (H) 5.3; GW17 TOT (A) 4.4; GW18 CRY (A) 4.5; GW19 AVL (H) 4.9; GW20 BHA (A) 3.9.
     Fixtures vs form: 26.9 of his 26.7 would come against average opponents; his fixtures are harder than average, worth -0.2.
-    Value: #3 of 86 defenders for xP per £m over the horizon.
+    Value: #3 of 87 defenders for xP per £m over the horizon.
     Versus alternatives: beats the best similar-priced option, Muharemović (LEE, 0.1m more), by 0.5 weighted xP over the horizon.
 
   Hill (BOU, DEF, 5.8m) - bench 15
@@ -144,7 +144,7 @@ WHY EACH PLAYER
     Points come from: defensive contributions +1.14 (hits the threshold in 57% of full games), clean-sheet chance +0.69, bonus +0.37 (0.37 bonus per 90).
     Fixtures: GW15 ARS (A) 3.7; GW16 COV (H) 5.1; GW17 TOT (A) 4.3; GW18 CRY (A) 4.2; GW19 AVL (H) 4.6; GW20 BHA (A) 3.8.
     Fixtures vs form: 25.8 of his 25.7 would come against average opponents; his fixtures are harder than average, worth -0.1.
-    Value: #21 of 86 defenders for xP per £m over the horizon.
+    Value: #21 of 87 defenders for xP per £m over the horizon.
     Versus alternatives: Muharemović (LEE, 0.5m less) projects 0.2 more on his own, but the money is worth more elsewhere in the squad.
 
   Van Hecke (TOT, DEF, 5.3m) - starter
@@ -153,7 +153,7 @@ WHY EACH PLAYER
     Points come from: clean-sheet chance +1.18, defensive contributions +0.53 (hits the threshold in 31% of full games), goal threat +0.51 (0.10 xG per 90).
     Fixtures: GW15 HUL (A) 4.1; GW16 LIV (A) 3.4; GW17 BOU (H) 3.9; GW18 BHA (H) 3.9; GW19 MCI (A) 3.2; GW20 FUL (A) 3.8.
     Fixtures vs form: 23.5 of his 22.3 would come against average opponents; his fixtures are harder than average, worth -1.1.
-    Value: #27 of 86 defenders for xP per £m over the horizon.
+    Value: #27 of 87 defenders for xP per £m over the horizon.
     Versus alternatives: Muharemović (LEE, same price) projects 2.5 more on his own, but the money is worth more elsewhere in the squad.
 
   Gibbs-White (NFO, MID, 8.0m) - starter
