@@ -171,6 +171,7 @@ If the automatic sign-in fails, run `fplbot login --manual`: you sign in yoursel
 | `fplbot status` | Shows what is set up and the last runs |
 | `fplbot pause` / `fplbot resume` | Pauses or resumes the bot on this machine. To pause both machines from your phone, send `pause` or `resume` to the control topic in ntfy |
 | `fplbot setup --reset` | Re-enter the FPL password or GitHub token (for example after changing them) |
+| `fplbot setup --github-token` | Replace only the GitHub token (for example when it expires) and check it works |
 | `fplbot schedule install` / `remove` | Switch the 15-minute run on or off (not yet: this comes with automated submission) |
 
 ## Where things live
