@@ -1,9 +1,9 @@
 FPL BOT DECISION CARD | 2026-27 GW15 | FINAL
 ==============================================================================
-Generated:  2026-12-12 02:00 UTC  (model 93f52b2)
+Generated:  2026-12-12 02:02 UTC  (model a483090)
 Deadline:   Sat 12 Dec 2026 13:30 UTC  (from the FPL API)
 Mode:       Transfers from the current squad (after GW14): 5 free transfer(s), bank 0.4m. Hits cost 4 pts each; a free transfer is only used if it gains at least 10 points over the horizon or replaces a long-term absentee; otherwise it is saved.
-Data:       FPL API, read 2026-12-12 02:00 UTC; 14 finished gameweeks loaded
+Data:       FPL API, read 2026-12-12 02:02 UTC; 14 finished gameweeks loaded
 
 SUMMARY
   Squad cost 100.9m of 101.0m, bank 0.1m
@@ -15,7 +15,7 @@ SUMMARY
 TRANSFERS
   Free transfers: 5. Transfers made: 1. Hits: 0 (0 pts). Bank after: 0.1m.
   Free transfers are at the maximum, so 1 transfer would be lost if not made: it is used for any real gain, without the 10-point bar.
-  OUT Mbeumo (MUN, MID) 15.8 weighted xP  [gain over 10-point bar]
+  OUT Mbeumo (MUN, MID) 15.8 weighted xP  [free transfer at the cap, any real gain]
   IN  Gibbs-White (NFO, MID, 8.0m) 19.7 weighted xP  -> +3.8
   Net: +3.8 weighted xP over the horizon before hits, +3.8 after.
   Pairs are listed in position order; the optimiser chooses the whole squad at once, so the gain is for the set of moves together.
@@ -250,5 +250,4 @@ ASSUMPTIONS AND CONFIDENCE
     2. Pick Team: starting XI and bench order exactly as above; set captain (C) and vice (V).
     3. Chip: none.
     4. Save before Sat 12 Dec 13:30 UTC.
-  purchase price of player 427 unknown; assumed today's price
 
