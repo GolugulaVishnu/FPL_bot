@@ -407,10 +407,9 @@ def cmd_pick(args) -> int:
     out.write_text(text, encoding="utf-8")
     files = [out]
     if state is not None and plan.bought and args.kind == "final":
-        # Record what the new players cost, so later selling prices are right.
+        # Record what the new players cost, so later selling prices are right. Sold players are kept:
+        # the card can be re-run before the transfer is made, and a re-run must still know their price.
         purchases = dict(state.purchases)
-        for p in plan.sold:
-            purchases.pop(p.element, None)
         for p in plan.bought:
             purchases[p.element] = now_cost[p.element]
         files.append(team_mod.save_purchases(paths.REPO_ROOT, purchases))

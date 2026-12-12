@@ -36,7 +36,11 @@ def transfer_lines(plan: SquadPlan) -> list[str]:
         lines.append("  Weakest squad players by weighted xP: " + ", ".join(f"{p.name} {w(p):.1f}" for p in best) + ".")
         return lines
     for out_p, in_p in zip(plan.sold, plan.bought):
-        why = "out long-term" if long_term_out(out_p, plan.gws) else f"gain over {TRANSFER_GAIN_BAR:.0f}-point bar"
+        gain = w(in_p) - w(out_p)
+        why = ("out long-term" if long_term_out(out_p, plan.gws)
+               else "free transfer at the cap, any real gain" if plan.cap_exempt and gain * len(plan.gws) / sum(
+                   0.85 ** i for i in range(len(plan.gws))) < TRANSFER_GAIN_BAR
+               else f"gain over {TRANSFER_GAIN_BAR:.0f}-point bar")
         lines.append(f"  OUT {out_p.name} ({out_p.team}, {out_p.position}) {w(out_p):.1f} weighted xP"
                      f"{'; ' + '; '.join(out_p.notes) if out_p.notes else ''}  [{why}]")
         lines.append(f"  IN  {in_p.name} ({in_p.team}, {in_p.position}, {in_p.price / 10:.1f}m) {w(in_p):.1f} weighted xP"
