@@ -340,7 +340,8 @@ def cmd_pick(args) -> int:
             from .model.project import project_upcoming
             long_gws, long_projs = project_upcoming(ds, boot, fx, now, stop - g0 + 1)
         else:
-            long_gws, long_projs = gws, projs
+            # The planning horizon can run past the chip window (GW19): only weeks inside it count.
+            long_gws, long_projs = [g for g in gws if g <= stop], projs
         # Owned players, plus anyone affordable with one transfer (bank + selling the priciest owned player in his position).
         owned = {p.element for p in plan.squad}
         spend = {}
