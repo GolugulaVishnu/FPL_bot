@@ -52,7 +52,7 @@ An autonomous Fantasy Premier League bot for the owner's single team. It project
 | Browser sign-in (`fplbot login`, `--manual`, `--probe`) | Signs in and reads the team; **save token never captured** (see 9) |
 | Automatic submission to FPL | **Not built**: blocked on the save token |
 | Weekly plan / final run / post-GW review / rules-change check as scheduled jobs | **Placeholders**: they log "not built yet" and do not mark themselves done |
-| Wildcard and Free Hit planner | Not built |
+| Wildcard and Free Hit planner | Built as use-it-or-lose-it chip planning (2026-12-18); no long-range Wildcard timing yet |
 | Mac backup | Instructions only |
 
 **Gameweeks played so far:** GW9 and GW10, each entered **by hand** by the owner from the bot's card (section 12).
@@ -210,6 +210,7 @@ All are guidance; see the second opinion below.
 | Wildcard dead-ending: hold transfers 3-6 GWs after a Wildcard unless injury, form dip, fixture swing or key-teammate absence; short-term punts before a Wildcard are fine; use European and cup minutes to judge starts | **Not built** (needs the Wildcard planner, a teammate-effect analysis and a European fixtures source) |
 | After GW19, blanks and doubles: the owner will instruct | Waiting |
 | At the free-transfer cap (5), an unused transfer is lost (bot's call, 2026-12-04) | One transfer is exempt from the 10-point bar when free transfers are at the maximum; card says so |
+| First-half chips (Wildcard 1, Free Hit 1, Triple Captain 1) expire at GW19: use them or lose them (approved 2026-12-18) | `plan.chips.plan_chips`: Wildcard 15+ / Free Hit 10+ gain play early; when weeks left <= unused chips, play one now: Wildcard, then Triple Captain in its best remaining week, else Free Hit |
 | Rules are guidance; the bot may do better and must say so on the card | **Second opinion**: also plans with a free transfer worth `FT_VALUE = 2` points; adopts that plan if it is ≥ `OVERRIDE_MARGIN = 3` weighted points better, marked "OVERRIDES YOUR GUIDANCE"; otherwise shows it. Chips are not overridden yet |
 
 Wildcard and Free Hit checks are "not built yet, held" on cards.

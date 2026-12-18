@@ -23,6 +23,15 @@ def transfer_lines(plan: SquadPlan) -> list[str]:
     from .squad import GW_DECAY, HIT_COST, LONG_INJURY_WEEKS, TRANSFER_GAIN_BAR, long_term_out
     w = lambda p: sum(GW_DECAY ** i * p.xp_by_gw[g] for i, g in enumerate(plan.gws))
     used = len(plan.bought)
+    if plan.chip_transfers:
+        name = CHIP_NAMES[plan.chip_transfers]
+        lines = [f"  {name} played: every transfer this week is free; saved free transfers ({plan.free_transfers}) are kept."
+                 + (" The squad returns to its current 15 next week." if plan.chip_transfers == "freehit" else ""),
+                 f"  Bank after: {(plan.bank_after or 0) / 10:.1f}m."]
+        for out_p, in_p in zip(plan.sold, plan.bought):
+            lines.append(f"  OUT {out_p.name} ({out_p.team}, {out_p.position})  ->  IN {in_p.name} ({in_p.team}, "
+                         f"{in_p.position}, {in_p.price / 10:.1f}m)  {w(in_p) - w(out_p):+.1f} weighted xP")
+        return lines
     lines = [f"  Free transfers: {plan.free_transfers}. Transfers made: {used}. "
              f"Hits: {plan.hits} ({-HIT_COST * plan.hits} pts). Bank after: {(plan.bank_after or 0) / 10:.1f}m."]
     if plan.cap_exempt:

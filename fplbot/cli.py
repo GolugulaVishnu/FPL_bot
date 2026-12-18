@@ -353,6 +353,37 @@ def cmd_pick(args) -> int:
         later = [(p.xp_by_gw[g], g, p.name) for p in pool for g in long_gws[1:]]
         best_later = max(later) if later else (0.0, g0, "")
     decision = chips.decide(plan, available, first_gameweek=first_gw, best_later_captain=best_later)
+    if state is not None:
+        # Use-it-or-lose-it planning for chips whose window is ending (Wildcard, Free Hit, Triple Captain).
+        windows = {c["name"]: c["stop_event"] for c in boot.get("chips", [])
+                   if c["name"] in available and c.get("start_event", 1) <= g0 <= c.get("stop_event", 38)}
+        wc_plan = fh_plan = None
+        wc_gain = fh_gain = None
+        if "wildcard" in available:
+            wc_plan = squad.pick_squad(projs, gws, rules, team_of, current=sell, bank=state.bank)
+            wc_gain = wc_plan.base_value - (plan.base_value - squad.HIT_COST * plan.hits)
+        if "freehit" in available:
+            fh_plan = squad.pick_squad(projs, [g0], rules, team_of, current=sell, bank=state.bank)
+            week = (sum(p.xp_by_gw[g0] for p in plan.xi) + plan.captain.xp_by_gw[g0]
+                    + squad.BENCH_WEIGHT * sum(p.xp_by_gw[g0] for p in plan.bench))
+            fh_gain = fh_plan.base_value - week
+        decision = chips.plan_chips(decision, available, windows, g0, wc_gain, fh_gain,
+                                    plan.captain.xp_by_gw[g0], best_later)
+        if decision.chip in ("wildcard", "freehit"):
+            plan = wc_plan if decision.chip == "wildcard" else fh_plan
+            plan.chip_transfers = decision.chip
+            plan.free_transfers = state.free_transfers
+            plan.bank_after = budget - plan.cost
+            prices = {p.element: sell.get(p.element, p.price) for p in plan.squad}
+            opinion = None
+            chip_errors = squad_rules.validate(
+                rules, [dict(element=p.element, position=p.position, team=team_of[p.element], price=prices[p.element])
+                        for p in plan.squad],
+                [p.element for p in plan.xi], [p.element for p in plan.bench],
+                plan.captain.element, plan.vice.element, budget=budget)
+            if chip_errors:
+                print(f"The {decision.chip} squad breaks the rules, so no card was written:\n  " + "\n  ".join(chip_errors))
+                return 1
 
     short = {t["id"]: t["short_name"] for t in boot["teams"]}
     opponents: dict[int, str] = {}
@@ -367,8 +398,9 @@ def cmd_pick(args) -> int:
 
     deadline = next(datetime.fromisoformat(e["deadline_time"].replace("Z", "+00:00")) for e in boot["events"] if e["id"] == g0)
     season = season_label(boot)
-    chip_line = f"Chip: {card.CHIP_NAMES[decision.chip]}" + (" (activate it on the Pick Team page before saving)."
-                                                            if decision.chip else ".")
+    chip_line = f"Chip: {card.CHIP_NAMES[decision.chip]}" + (
+        " (played on the Transfers page with the moves above)." if decision.chip in ("wildcard", "freehit")
+        else " (activate it on the Pick Team page before saving)." if decision.chip else ".")
     if state is None:
         mode = ("Initial squad: the team has no players yet, so all 15 are picked freely "
                 "(unlimited transfers before the team's first deadline).")
@@ -386,7 +418,13 @@ def cmd_pick(args) -> int:
         steps = ["", "HOW THIS GAMEWEEK GETS ENTERED",
                  "  The bot cannot submit yet, so make these changes on the FPL site by hand:"]
         n = 1
-        if plan.bought:
+        if plan.chip_transfers:
+            name = card.CHIP_NAMES[plan.chip_transfers]
+            steps.append(f"  {n}. Transfers page: play the {name} chip, then sell " + ", ".join(p.name for p in plan.sold)
+                         + "; buy " + ", ".join(p.name for p in plan.bought) + ". Confirm (no points cost)."
+                         + (" The squad returns to its current 15 next week." if plan.chip_transfers == "freehit" else ""))
+            n += 1
+        elif plan.bought:
             steps.append(f"  {n}. Transfers: sell " + ", ".join(p.name for p in plan.sold) + "; buy "
                          + ", ".join(p.name for p in plan.bought) + ". Confirm the transfers.")
             n += 1
@@ -407,7 +445,7 @@ def cmd_pick(args) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
     files = [out]
-    if state is not None and plan.bought and args.kind == "final":
+    if state is not None and plan.bought and args.kind == "final" and plan.chip_transfers != "freehit":
         # Record what the new players cost, so later selling prices are right. Sold players are kept:
         # the card can be re-run before the transfer is made, and a re-run must still know their price.
         purchases = dict(state.purchases)
