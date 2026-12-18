@@ -54,6 +54,8 @@ class SquadPlan:
     bank_after: int | None = None
     points_value: float | None = None   # transfer mode: see pick_squad
     cap_exempt: int = 0                  # transfers exempt from the bar because free transfers are at the cap
+    base_value: float = 0.0              # weighted expected points (XI, captain, bench at 10%), no penalties
+    chip_transfers: str | None = None    # "wildcard" or "freehit" when this squad comes from that chip
 
     @property
     def xi_points_next(self) -> float:
@@ -181,6 +183,7 @@ def pick_squad(projs: list[PlayerProjection], gws: list[int], rules: SquadRules,
     plan = SquadPlan(squad=sorted(squad, key=_pos_order), xi=sorted(xi, key=_pos_order), bench=gk + outfield,
                      captain=captain, vice=vice, gws=gws, objective=float(-res.fun),
                      cost=sum(cost_of[i] for i in range(n) if x[i]))
+    plan.base_value = float((base_obj if transfer_mode else obj) @ x)
     if transfer_mode:
         # Comparable value across plans: weighted expected points, minus hits, minus free transfers spent.
         spent = min(int(sum(x[i] for i in new)), free_transfers)

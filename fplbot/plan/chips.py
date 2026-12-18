@@ -73,3 +73,69 @@ def decide(plan: SquadPlan, chips_available: set[str], first_gameweek: bool,
     else:
         lines.append("Wildcard / Free Hit: checks not built yet, so held this week.")
     return ChipDecision(chip, lines)
+
+
+# Owner-approved proposals (2026-10-29): Wildcard when the fresh squad gains 15+ over the horizon,
+# Free Hit when the one-week team gains 10+.
+WILDCARD_GAIN = 15.0
+FREE_HIT_GAIN = 10.0
+EXPIRING = ("wildcard", "3xc", "freehit", "bboost")   # play order when forced: Wildcard's benefit lasts longest
+
+
+def plan_chips(base: ChipDecision, available: set[str], windows: dict[str, int], g0: int,
+               wc_gain: float | None, fh_gain: float | None, tc_now: float,
+               best_later_captain: tuple | None) -> ChipDecision:
+    """Use-it-or-lose-it planning for chips whose window is ending (owner, 2026-12-18).
+
+    `base` is the ordinary decision (Bench Boost / Triple Captain rules). `windows` maps each available
+    chip to the last gameweek of its current window. When the weeks left in a window are no more than
+    the chips still unused in it, one must be played now or a chip is lost.
+    """
+    lines = [line for line in base.lines if not line.startswith("Wildcard / Free Hit:")]
+    chip = base.chip
+    if wc_gain is not None:
+        lines.append(f"Wildcard: a fresh squad gains {wc_gain:+.1f} weighted xP over the horizon (plays at {WILDCARD_GAIN:.0f}+).")
+    if fh_gain is not None:
+        lines.append(f"Free Hit: a one-week team gains {fh_gain:+.1f} xP this week (plays at {FREE_HIT_GAIN:.0f}+).")
+    if chip is None and wc_gain is not None and wc_gain >= WILDCARD_GAIN:
+        chip = "wildcard"
+    elif chip is None and fh_gain is not None and fh_gain >= FREE_HIT_GAIN:
+        chip = "freehit"
+
+    if windows:
+        stop = min(windows.values())
+        unused = [c for c in EXPIRING if c in available and windows.get(c) == stop]
+        weeks_left = stop - g0 + 1
+        if unused:
+            names = ", ".join(_NAMES[c] for c in unused)
+            lines.append(f"Expiring: {names} must be played by GW{stop} ({weeks_left} week(s) left including this one, "
+                         f"one chip per week).")
+        # Near the end of a window (at most one spare week), Triple Captain goes in its best remaining week:
+        # waiting only risks rotation and a forced, worse week later (bot's call, 2026-12-18).
+        later_tc = best_later_captain[0] if best_later_captain else 0.0
+        if (chip is None and "3xc" in unused and weeks_left <= len(unused) + 1 and weeks_left > len(unused)
+                and tc_now >= later_tc):
+            chip = "3xc"
+            lines.append(f"-> Triple Captain's best remaining week before GW{stop}: {tc_now:.2f} now vs {later_tc:.2f} at best "
+                         f"later in the window, so it is played now (the 8-point floor gives way near expiry).")
+        if chip is None and unused and weeks_left <= len(unused):
+            later = best_later_captain[0] if best_later_captain else 0.0
+            if "wildcard" in unused:
+                chip = "wildcard"
+            elif "3xc" in unused and (weeks_left == 1 or tc_now >= later - TRIPLE_CAPTAIN_MARGIN):
+                chip = "3xc"
+            elif "freehit" in unused:
+                chip = "freehit"
+            else:
+                chip = unused[0]
+            lines.append(f"-> Not enough weeks left to wait: playing {_NAMES[chip]} now so it is not lost"
+                         f"{' (ahead of the 8-point floor, which only applies while there is time to wait)' if chip == '3xc' and tc_now < TRIPLE_CAPTAIN_MIN_XP else ''}.")
+            if weeks_left < len(unused):
+                lost = [c for c in unused if c != chip][weeks_left - 1:]
+                lines.append(f"   Too few weeks for all of them: {', '.join(_NAMES[c] for c in lost)} will expire unused.")
+    if chip and chip != base.chip:
+        lines.append(f"Decision: {_NAMES[chip]}.")
+    return ChipDecision(chip, lines)
+
+
+_NAMES = {"wildcard": "Wildcard", "freehit": "Free Hit", "3xc": "Triple Captain", "bboost": "Bench Boost"}
