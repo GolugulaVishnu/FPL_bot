@@ -110,6 +110,14 @@ def plan_chips(base: ChipDecision, available: set[str], windows: dict[str, int],
             names = ", ".join(_NAMES[c] for c in unused)
             lines.append(f"Expiring: {names} must be played by GW{stop} ({weeks_left} week(s) left including this one, "
                          f"one chip per week).")
+        # Near the end of a window (at most one spare week), Triple Captain goes in its best remaining week:
+        # waiting only risks rotation and a forced, worse week later (bot's call, 2026-12-18).
+        later_tc = best_later_captain[0] if best_later_captain else 0.0
+        if (chip is None and "3xc" in unused and weeks_left <= len(unused) + 1 and weeks_left > len(unused)
+                and tc_now >= later_tc):
+            chip = "3xc"
+            lines.append(f"-> Triple Captain's best remaining week before GW{stop}: {tc_now:.2f} now vs {later_tc:.2f} at best "
+                         f"later in the window, so it is played now (the 8-point floor gives way near expiry).")
         if chip is None and unused and weeks_left <= len(unused):
             later = best_later_captain[0] if best_later_captain else 0.0
             if "wildcard" in unused:

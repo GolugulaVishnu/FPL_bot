@@ -48,3 +48,13 @@ def test_wildcard_squad_from_current_team():
     normal = squad.pick_squad(projs, G3, rules.DEFAULT, team_of, current=owned, bank=0, free_transfers=1)
     assert victim.element in {p.element for p in wc.sold}
     assert wc.base_value >= normal.base_value - 1e-6 and wc.hits == 0
+
+
+def test_triple_captain_in_its_best_week_with_one_spare_week():
+    # GW16: 4 weeks, 3 chips (one spare). Captain projects best now -> Triple Captain now.
+    d = chips.plan_chips(base(), set(W), W, 16, 2.0, 1.0, 6.0, (5.9, 18))
+    assert d.chip == "3xc" and any("best remaining week" in line for line in d.lines)
+    # A better week is still ahead -> wait.
+    assert chips.plan_chips(base(), set(W), W, 16, 2.0, 1.0, 6.0, (6.4, 18)).chip is None
+    # Plenty of weeks left (GW12): no early play.
+    assert chips.plan_chips(base(), set(W), W, 12, 2.0, 1.0, 6.0, (5.9, 18)).chip is None
