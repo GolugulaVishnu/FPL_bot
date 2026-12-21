@@ -289,6 +289,8 @@ Cards only contain claims computed by the code. Uncomputed claims were removed o
   - **Bench:** Trafford, Hill, Rudoni, Calvert-Lewin (75% doubtful).
   - The owner confirmed the plan, but whether it was saved exactly as the card says has not been verified from FPL data.
 - **GW11-14:** cards in `decision-cards/2026-27/`. GW13 made the bot's first transfer (Le Fée, out until 13 Dec, to Groß). GW14: no transfer (4 free; the two expected-value moves were break-even), so GW15 starts at the 5-transfer cap.
+- **GW15:** Mbeumo out, Gibbs-White in (first cap-rule transfer); Mbeumo fell to 7.6 overnight so the bank ended at 0.0.
+- **GW16:** Raya out, Tzolakis in (cap rule, frees 1.5m); **Triple Captain on Haaland** (home to Hull), the bot's call to use the expiring chip in its best remaining week. Remaining first-half chips: Wildcard 1 and Free Hit 1, to be used in GW17-19.
 - **The post-GW review isn't built,** so GW9 and GW10 have no review cards yet.
 
 ## 13. Caveats and risks
