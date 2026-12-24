@@ -1,0 +1,23 @@
+FPL BOT REVIEW | GW11
+==============================================================================
+Points: 53 actual vs 58.5 projected on the card. GW rank 402,307 (top 3.5%).
+Chip: card said none; played none. Bench points: 22.
+Card followed: yes.
+Captain: card Haaland 2 pts (projected 5.71); owner's captain Haaland 2 pts; best in the XI Hill 14 pts.
+
+  Player              Slot      xP  Pts  Diff  xMin  Min  Note
+  Raya                xi      3.79    1  -2.8    90   69  
+  Gabriel             xi      5.29    1  -4.3    90   90  big miss
+  De Cuyper           xi      4.97    1  -4.0    82   90  
+  Van Hecke           xi      5.18    6  +0.8    90   90  
+  Silva               xi      4.60    8  +3.4    90   90  
+  Hill                xi      4.52   14  +9.5    90   90  big beat
+  E.Le Fée            xi      4.68    3  -1.7    86   90  
+  Tavernier           xi      4.86    8  +3.1    84   90  
+  Ødegaard            xi      4.39    5  +0.6    85   90  
+  Haaland             xi      5.71    2  -3.7    89   90  
+  Barry               xi      4.77    2  -2.8    86   68  
+  Trafford            bench   3.79    2  -1.8    90   90  
+  Rudoni              bench   4.38   10  +5.6    81   90  big beat
+  Mbeumo              bench   4.30    1  -3.3    88   21  
+  Calvert-Lewin       bench   4.04    9  +5.0    87   90  big beat

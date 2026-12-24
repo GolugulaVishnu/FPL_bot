@@ -1,0 +1,25 @@
+FPL BOT REVIEW | SEASON SUMMARY
+==============================================================================
+Gameweeks GW9-GW16: 549 actual points vs 481.5 projected (+67.5).
+
+   GW   Proj Actual   Top %  Chip       Followed
+    9   71.5     90    0.0%  bboost     yes
+   10   59.6     80    2.5%  none       yes
+   11   58.5     53    3.5%  none       yes
+   12   55.4     53   26.3%  none       yes
+   13   54.9     57   10.2%  none       yes
+   14   57.9     60   15.8%  none       yes
+   15   55.8     53   55.0%  none       partly
+   16   67.9    103    3.0%  3xc        partly
+
+Player projections (every squad player on every card):
+  Position     N  Avg xP Avg pts   Bias   MAE  No-shows
+  GKP         16    3.77    3.88  -0.11  2.53         0
+  DEF         40    4.59    5.25  -0.66  3.13         1
+  MID         40    4.44    4.50  -0.06  3.18         0
+  FWD         24    4.71    5.92  -1.20  3.53         0
+  ALL        120    4.45    4.95  -0.50  3.15         1
+  Bias = average projected minus average actual: positive means the model runs high.
+
+Captaincy: card's captain averaged 5.9 pts; best in the XI averaged 13.4; card picked the best (or tied) 0 of 8 weeks.
+Minutes: starters' expected minutes were off by 6 on average.

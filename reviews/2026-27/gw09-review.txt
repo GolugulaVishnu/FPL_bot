@@ -1,0 +1,23 @@
+FPL BOT REVIEW | GW9
+==============================================================================
+Points: 90 actual vs 71.5 projected on the card. GW rank 5,384 (top 0.0%).
+Chip: card said Bench Boost; played bboost. Bench points: 0.
+Card followed: yes.
+Captain: card Haaland 2 pts (projected 5.84); owner's captain Haaland 2 pts; best in the XI Van Hecke 15 pts.
+
+  Player              Slot      xP  Pts  Diff  xMin  Min  Note
+  Raya                xi      3.74    5  +1.3    90   90  
+  Gabriel             xi      5.07    6  +0.9    90   90  
+  Silva               xi      4.71    8  +3.3    90   90  
+  Hill                xi      4.50    6  +1.5    90   90  
+  Van Hecke           xi      4.42   15 +10.6    90   90  big beat
+  Mbeumo              xi      4.71    1  -3.7    90   90  
+  Tavernier           xi      4.96    3  -2.0    81   90  
+  E.Le Fée            xi      4.22    8  +3.8    85   90  
+  Rudoni              xi      4.08    9  +4.9    78   90  big beat
+  Haaland             xi      5.84    2  -3.8    88   90  
+  Barry               xi      4.30    9  +4.7    87   79  big beat
+  Trafford            bench   3.56    2  -1.6    90   90  
+  Calvert-Lewin       bench   3.98    2  -2.0    86   90  
+  Ødegaard            bench   3.98    3  -1.0    83   87  
+  De Cuyper           bench   3.59    9  +5.4    84   71  big beat

@@ -1,0 +1,24 @@
+FPL BOT REVIEW | GW15
+==============================================================================
+Points: 53 actual vs 55.8 projected on the card. GW rank 6,306,391 (top 55.0%).
+Chip: card said none; played none. Bench points: 21.
+Card followed: no (XI differed).
+Captain: card Haaland 6 pts (projected 5.90); owner's captain Haaland 6 pts; best in the XI Ødegaard 15 pts.
+Transfers in: Gibbs-White 2 pts (out: Mbeumo).
+
+  Player              Slot      xP  Pts  Diff  xMin  Min  Note
+  Raya                xi      3.60    2  -1.6    88   90  
+  Gabriel             xi      4.99    2  -3.0    90   90  
+  De Cuyper           xi      5.17    2  -3.2    79   90  
+  Van Hecke           xi      4.06    0  -4.1    85    0  projected to play, didn't, big miss
+  Gibbs-White         xi      4.50    2  -2.5    85   90  
+  Groß                xi      4.70   10  +5.3    89   90  big beat
+  Rudoni              xi      4.60    2  -2.6    83   90  
+  Ødegaard            xi      3.92   15 +11.1    79   90  big beat
+  Haaland             xi      5.90    6  +0.1    90   90  
+  Barry               xi      4.33    2  -2.3    85   62  
+  Calvert-Lewin       xi      4.12    2  -2.1    87   90  
+  Trafford            bench   3.44   11  +7.6    90   90  big beat
+  Tavernier           bench   3.80    2  -1.8    80   71  
+  Silva               bench   3.73    2  -1.7    90   90  
+  Hill                bench   3.67    8  +4.3    90   90  big beat

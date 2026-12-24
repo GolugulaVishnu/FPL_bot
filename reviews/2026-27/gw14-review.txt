@@ -1,0 +1,23 @@
+FPL BOT REVIEW | GW14
+==============================================================================
+Points: 60 actual vs 57.9 projected on the card. GW rank 1,816,143 (top 15.8%).
+Chip: card said none; played none. Bench points: 15.
+Card followed: yes.
+Captain: card Haaland 6 pts (projected 5.53); owner's captain Haaland 6 pts; best in the XI Calvert-Lewin 13 pts.
+
+  Player              Slot      xP  Pts  Diff  xMin  Min  Note
+  Trafford            xi      4.12    2  -2.1    90   90  
+  Gabriel             xi      5.02   10  +5.0    90   90  big beat
+  De Cuyper           xi      4.18    6  +1.8    82   67  
+  Silva               xi      5.20    1  -4.2    90   90  big miss
+  Hill                xi      5.07    1  -4.1    90   90  big miss
+  Tavernier           xi      4.87    2  -2.9    81   75  
+  Groß                xi      4.23    3  -1.2    89   90  
+  Mbeumo              xi      4.29    2  -2.3    75   75  
+  Haaland             xi      5.53    6  +0.5    89   90  
+  Barry               xi      4.65    8  +3.3    84   90  
+  Calvert-Lewin       xi      5.17   13  +7.8    86   90  big beat
+  Raya                bench   3.86    3  -0.9    87   90  
+  Rudoni              bench   4.12    8  +3.9    81   90  
+  Ødegaard            bench   3.66    2  -1.7    83   61  
+  Van Hecke           bench   3.61    2  -1.6    84   90  
