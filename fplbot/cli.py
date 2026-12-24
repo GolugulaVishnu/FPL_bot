@@ -642,6 +642,33 @@ def cmd_results(args) -> int:
     return 0
 
 
+def cmd_review(args) -> int:
+    """Compare every final decision card with what actually happened, and write reviews/ files."""
+    from . import review
+    from .sources.current import season_label
+    client = FplPublicClient(paths.cache_dir())
+    cfg = config_mod.load()
+    entry = int(cfg.extra.get("entry") or TEAM_ENTRY)
+    try:
+        season = season_label(client.bootstrap(max_age=1800))
+        cards = review.load_cards(paths.REPO_ROOT, season)
+        reviews = review.fetch_and_review(client, entry, cards)
+    except (FplBlocked, FplError) as e:
+        print(f"Could not read FPL data: {e}")
+        return 1
+    files = review.write(paths.REPO_ROOT, season, reviews)
+    print(review.summary_text(reviews))
+    print(f"Saved {len(files)} files to reviews/{season}/")
+    if args.push:
+        try:
+            gitops.commit_and_push(paths.REPO_ROOT, files, f"Post-gameweek reviews {season}", secret_store.github_token())
+            print("Committed and pushed.")
+        except (gitops.GitError, secret_store.MissingSecret) as e:
+            print(f"Saved locally but not pushed: {e}")
+            return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="fplbot")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -662,6 +689,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("resume", help="resume the bot on this machine").set_defaults(func=cmd_resume)
     sub.add_parser("status", help="show setup state and recent runs").set_defaults(func=cmd_status)
     sub.add_parser("results", help="points, gameweek rank and percentile so far").set_defaults(func=cmd_results)
+    rv = sub.add_parser("review", help="compare each decision card with what actually happened")
+    rv.add_argument("--push", action="store_true", help="commit and push the reviews")
+    rv.set_defaults(func=cmd_review)
 
     sc = sub.add_parser("schedule", help="register or remove the 15-minute run")
     sc.add_argument("action", choices=["install", "remove"])
