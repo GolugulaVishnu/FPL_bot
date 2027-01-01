@@ -319,4 +319,5 @@ Cards only contain claims computed by the code. Uncomputed claims were removed o
 - **Commit and push after every meaningful change,** on `claude/clever-gauss-8fx1qn`. Don't open PRs unless asked.
 - **Honesty:** state honestly what is untested, and what was learned from the owner's runs.
 - **Ask for approval** before changing the agreed design (`docs/system-flow.md`); record the owner's decisions there with dates.
+- **The bot picks the best team every week (owner, 2027-01-01).** Recommend one team firmly: no offering the owner's supposed preferences back to them, and no inviting swaps on near-ties. Say when a call is close, but make it.
 - **Never ask for or accept secrets in chat.** Point to `fplbot setup --reset` instead.
